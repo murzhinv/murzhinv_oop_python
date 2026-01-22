@@ -25,7 +25,7 @@ class Circle:
 
     def print_info(self):
         print(f"Радиус: {self.radius}")
-        print(f"Допустимый диапазон: [{type(self).MIN_RADIUS}, {type(self).MAX_RADIUS}]")
+        print(f"Допустимый диапазон: [{self.MIN_RADIUS}, {self.MAX_RADIUS}]")
 
 print(Circle.is_valid_radius(500))
 print(Circle.is_valid_radius(1500))
