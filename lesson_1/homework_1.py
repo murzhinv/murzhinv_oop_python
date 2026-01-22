@@ -9,7 +9,7 @@
 # Убедись, что __dict__ объектов отражает изменения.
 
 class Dog:
-    "Класс Dog содержит аттрибуты: количество лап  (legs) и вид (species)"
+    """Класс Dog содержит аттрибуты: количество лап  (legs) и вид (species)"""
     species = "canis"
     legs = 4
 
@@ -22,9 +22,9 @@ print(f"Dog legs: {Dog.legs}")
 print(f"dog_1 legs: {dog_1.legs}")
 print(f"dog_2 legs: {dog_2.legs}")
 
-print(f"Dog legs: {Dog.__dict__}")
-print(f"dog_1 legs: {dog_1.__dict__}")
-print(f"dog_2 legs: {dog_2.__dict__}")
+print(f"dict Dog - {Dog.__dict__}")
+print(f"dict dog_1 - {dog_1.__dict__}")
+print(f"dict dog_2 - {dog_2.__dict__}")
 
 # 2. Добавь в класс Dog строку документации, описывающую его назначение.
 # Затем выведи её на экран.
