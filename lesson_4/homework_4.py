@@ -96,13 +96,13 @@ class Employee:
 
     @salary.setter
     def salary(self, value):
-        if value < 0:
+        if value <= 0:
             raise ValueError ("зарплата должна быть положительным числом")
         self.__salary = value
 
     @salary.deleter
     def salary(self):
-        print("Зарплата удалена")
+        print("зарплата удалена")
         object.__delattr__(self, '_Employee__salary')
 
 e = Employee("Daniil", 5000)
@@ -144,9 +144,7 @@ class LoginForm:
 
     @username.setter
     def username(self, value):
-        print(f"[LOG] "
-              f"{datetime.now().strftime("%Y.%m.%d %H:%M:%S.%m")} "
-              f" Доступ к аттрибуту: {value}")
+        print("username изменен")
         self._username = value
 
 form = LoginForm()
@@ -175,14 +173,16 @@ class Card:
 
     @number.setter
     def number(self, value):
-        assert value.isdigit(), 'Номер карты должен содержать только цифры'
-        assert len(value) == 16, 'Номер карты должен содержать 16 цифр'
+        if not value.isdigit():
+            raise ValueError('Номер карты должен содержать только цифры')
+        if len(value) != 16:
+            raise ValueError('Номер карты должен содержать 16 цифр')
         self.__number = value
 
     @number.deleter
     def number(self):
         print(f"[LOG] "
-              f"{datetime.now().strftime("%Y.%m.%d %H:%M:%S")} "
+              f"{datetime.now().strftime('%Y.%m.%d %H:%M:%S ')}"
               f"Карта удалена")
         object.__delattr__(self, '_Card__number')
 
@@ -195,7 +195,7 @@ assert card._Card__number == "1234567890123456", "Установлен неко�
 # assert card.number == "12341234123412341234", "Номер карты должен содержать 16 цифр"
 # masked = card.number
 # assert masked == "**** **** **** 3456", "Номер маскируется неверно"
-# del card.number
+del card.number
 
 # ======================================
 
